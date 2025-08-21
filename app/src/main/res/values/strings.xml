@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">estudy</string>
+    <string-array name="search_options">
+        <item>By Name</item>
+        <item>By Skill</item>
+    </string-array>
+</resources>

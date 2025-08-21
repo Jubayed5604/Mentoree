@@ -1,0 +1,53 @@
+<!-- activity_comment_page.xml -->
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <!-- Comments RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/commentsRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/commentInputLayout"
+        android:padding="8dp"
+        android:scrollbars="vertical" />
+
+    <!-- Comment input layout -->
+    <LinearLayout
+        android:id="@+id/commentInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="@color/light_gray">
+
+        <!-- Comment input EditText -->
+        <EditText
+            android:id="@+id/commentInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Write a comment..."
+            android:background="@android:color/white"
+            android:textColor="@color/black"
+            android:padding="12dp"
+            android:inputType="text"
+            android:drawablePadding="8dp" />
+
+        <!-- Send button -->
+        <ImageButton
+            android:id="@+id/sendCommentButton"
+            android:layout_width="wrap_content"
+            android:layout_height="51dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Send comment"
+            android:src="@drawable/baseline_send_24"
+            app:tint="@color/purple" />
+    </LinearLayout>
+
+</RelativeLayout>
