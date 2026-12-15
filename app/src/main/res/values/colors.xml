@@ -1,25 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand -->
+    <color name="brand_primary">#6F42C1</color>
+    <color name="brand_primary_dark">#4F2A99</color>
+    <color name="brand_primary_container">#EBDDFF</color>
+    <color name="brand_on_primary_container">#250059</color>
+    <color name="brand_secondary">#625B71</color>
+    <color name="brand_secondary_container">#E8DEF8</color>
+    <color name="brand_accent">#FF8A3D</color>
+
+    <!-- Surfaces -->
+    <color name="app_background">#F6F4FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F0ECF7</color>
+    <color name="outline">#E2DDEB</color>
+
+    <!-- Text -->
+    <color name="text_primary">#1C1B1F</color>
+    <color name="text_secondary">#625F6B</color>
+    <color name="text_hint">#938F9C</color>
+
+    <!-- Icons and status -->
+    <color name="icon_default">#49454F</color>
+    <color name="like_active">#6F42C1</color>
+    <color name="dislike_active">#C2410C</color>
+    <color name="error">#B3261E</color>
+
+    <!-- Chat bubbles -->
+    <color name="bubble_outgoing">#6F42C1</color>
+    <color name="bubble_incoming">#FFFFFF</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="purple">#6F42C1</color>
-
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-
-    <color name="red">#c70000</color>
-    <color name="green">#00ff00</color>
-    <!-- res/values/colors.xml -->
-    <color name="lightBackground">#F8F9FA</color>
-    <color name="colorPrimary">#6200EE</color>
-    <color name="colorPrimaryDark">#3700B3</color>
-    <color name="imageBackground">#E0E0E0</color>
-    <color name="light_gray">#D3D3D3</color>
-    <color name="gray">#808080</color>
-    <color name="primaryColor">#2196F3</color> <!-- or another color based on your preference -->
-
-
 </resources>

@@ -1,178 +1,192 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    card_view:cardCornerRadius="8dp"
-    card_view:cardElevation="4dp">
+    android:layout_marginStart="@dimen/screen_padding"
+    android:layout_marginTop="6dp"
+    android:layout_marginEnd="@dimen/screen_padding"
+    android:layout_marginBottom="6dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@color/white"
-        android:padding="12dp">
+        android:orientation="vertical">
 
-        <!-- Row for Profile Photo and User Name -->
+        <!-- Author -->
         <LinearLayout
-            android:id="@+id/postToProfile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="8dp">
 
-            <!-- Profile Photo -->
             <ImageView
-                android:id="@+id/usersProfileImage"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="8dp"
-                android:scaleType="centerCrop"
+                android:id="@+id/postAvatar"
+                android:layout_width="@dimen/avatar_small"
+                android:layout_height="@dimen/avatar_small"
+                android:contentDescription="@string/open_profile"
                 android:src="@drawable/defaultpic" />
 
-            <!-- User Name and Timestamp (Vertical layout) -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
-                <!-- User Name -->
                 <TextView
-                    android:id="@+id/usersName"
+                    android:id="@+id/postAuthor"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="User Name"
-                    android:textStyle="bold"
-                    android:textSize="16sp"
-                    android:textColor="@android:color/black"/>
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.Estudy.Title"
+                    android:textSize="15sp"
+                    tools:text="Tamima Azad" />
 
-                <!-- Timestamp -->
                 <TextView
-                    android:id="@+id/textViewTime"
+                    android:id="@+id/postTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Timestamp"
-                    android:textSize="12sp"
-                    android:textColor="@android:color/darker_gray"/>
+                    android:textAppearance="@style/TextAppearance.Estudy.Caption"
+                    tools:text="2 hr. ago" />
             </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
 
-                <ImageView
-                    android:id="@+id/delete_post_button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="end"
-                    android:contentDescription="Delete Post"
-                    android:padding="4dp"
-                    android:src="@drawable/baseline_clear_24"
-                    android:visibility="visible" />
-            </LinearLayout>
+            <ImageButton
+                android:id="@+id/postDelete"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/delete_post_title"
+                android:src="@drawable/ic_delete"
+                android:visibility="gone"
+                app:tint="@color/text_secondary" />
         </LinearLayout>
 
-        <!-- Post Text -->
         <TextView
-            android:id="@+id/PostText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:maxLines="3"
-            android:ellipsize="end"
-            android:text="This is the post text.. It is very long and should be truncated."
-            android:textSize="14sp"
-            android:textColor="@android:color/black" />
-        <TextView
-            android:id="@+id/showMoreButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Show more"
-            android:textColor="@android:color/holo_blue_light"
-            android:visibility="gone" />
-        <!-- Post Image (optional) -->
-        <TextView
-            android:id="@+id/pdfLinkTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="View PDF"
-            android:textColor="@android:color/holo_blue_light"
-            android:visibility="gone" />
-        <ImageView
-            android:id="@+id/PostImage"
+            android:id="@+id/postText"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:layout_marginTop="8dp"
+            android:layout_height="wrap_content"
+            android:autoLink="web|email"
+            android:lineSpacingExtra="3dp"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:textAppearance="@style/TextAppearance.Estudy.Body"
+            android:textIsSelectable="true"
+            android:textSize="15sp"
+            tools:text="Sharing my notes on dynamic programming. Happy to answer questions!" />
+
+        <ImageView
+            android:id="@+id/postImage"
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:layout_marginTop="12dp"
+            android:contentDescription="@string/post_image"
             android:scaleType="centerCrop"
-            android:visibility="gone"
-            />
-        <!-- Like, Dislike, and Comment Section -->
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/postPdf"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_chip_soft"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_description"
+                app:tint="@color/dislike_active" />
+
+            <TextView
+                android:id="@+id/postPdfName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:ellipsize="middle"
+                android:singleLine="true"
+                android:text="@string/attached_pdf"
+                android:textAppearance="@style/TextAppearance.Estudy.Body"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/open"
+                android:textColor="@color/brand_primary"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:background="@color/outline" />
+
+        <!-- Reactions -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginTop="12dp">
-            <!-- Like Button -->
-            <ImageView
-                android:id="@+id/like_button"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/baseline_thumb_up_off_alt_24"
-                android:contentDescription="Like"
-                android:padding="4dp"/>
-            <!-- Like Count -->
-            <TextView
-                android:id="@+id/like_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:layout_marginEnd="16dp"
-                android:textColor="@android:color/black"
-                android:textSize="14sp"/>
-            <!-- Dislike Button -->
-            <ImageView
-                android:id="@+id/dislike_button"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/baseline_thumb_down_off_alt_24"
-                android:contentDescription="Dislike"
-                android:padding="4dp"/>
-            <!-- Dislike Count -->
-            <TextView
-                android:id="@+id/dislike_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:text="0"
-                android:textColor="@android:color/black"
-                android:textSize="14sp" />
-            <!-- Comment Button -->
-            <ImageView
-                android:id="@+id/comment_button"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/baseline_comment_24"
-                android:contentDescription="Comment"
-                android:padding="4dp"/>
-            <!-- Comment Count -->
-            <TextView
-                android:id="@+id/comment_count"
-                android:layout_width="wrap_content"
-                android:layout_height="24dp"
-                android:text="0"
-                android:textColor="@android:color/black"
-                android:textSize="14sp" />
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/likeButton"
+                style="@style/Widget.Estudy.Button.Text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/like"
+                android:text="0"
+                android:textColor="@color/text_secondary"
+                app:icon="@drawable/ic_thumb_up"
+                app:iconSize="20dp"
+                app:iconTint="@color/text_secondary" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dislikeButton"
+                style="@style/Widget.Estudy.Button.Text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/dislike"
+                android:text="0"
+                android:textColor="@color/text_secondary"
+                app:icon="@drawable/ic_thumb_down"
+                app:iconSize="20dp"
+                app:iconTint="@color/text_secondary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/commentButton"
+                style="@style/Widget.Estudy.Button.Text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/comments_title"
+                android:text="0"
+                android:textColor="@color/text_secondary"
+                app:icon="@drawable/ic_comment"
+                app:iconSize="20dp"
+                app:iconTint="@color/text_secondary" />
         </LinearLayout>
-        <!-- Comment Section -->
-
-
     </LinearLayout>
-
-
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

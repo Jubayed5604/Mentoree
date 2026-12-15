@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    "Users": { ".write": "auth != null" },
+    "SearchALL": { ".write": "auth != null" },
+    "Mentors": { ".write": "auth != null" },
+    "Chats": { ".write": "auth != null" },
+    "posts": {
+      ".write": "auth != null",
+      "Time": { ".indexOn": ["timestamp"] }
+    },
+    "comments": {
+      ".write": "auth != null",
+      "$postId": { ".indexOn": ["timestamp"] }
+    }
+  }
+}

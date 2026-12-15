@@ -1,7 +1,166 @@
 <resources>
-    <string name="app_name">estudy</string>
-    <string-array name="search_options">
-        <item>By Name</item>
-        <item>By Skill</item>
-    </string-array>
+    <string name="app_name">Mentoree</string>
+    <string name="brand_name">Mentoree</string>
+    <string name="tagline">Learn together. Find a mentor. Share what you know.</string>
+    <string name="tap_to_skip">Tap to skip</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_mentors">Mentors</string>
+    <string name="nav_post">Post</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_profile">Profile</string>
+    <string name="back">Back</string>
+
+    <!-- Auth -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_night">Welcome back</string>
+    <string name="login_subtitle">Sign in to continue to your account</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="password_helper">At least 6 characters</string>
+    <string name="full_name">Full name</string>
+    <string name="phone">Phone number</string>
+    <string name="log_in">Log in</string>
+    <string name="log_out">Log out</string>
+    <string name="logout_confirm">You will need to sign in again to use Mentoree.</string>
+    <string name="sign_up">Sign up</string>
+    <string name="no_account">New to Mentoree?</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="create_account">Create account</string>
+    <string name="create_account_title">Create your account</string>
+    <string name="create_account_subtitle">Join students and mentors learning together.</string>
+    <string name="account_created">Account created. Please log in.</string>
+    <string name="welcome_back">Welcome, %1$s!</string>
+    <string name="reset_title">Reset your password</string>
+    <string name="reset_subtitle">Enter the email you signed up with and we will send you a secure link to choose a new password.</string>
+    <string name="send_reset_link">Send reset link</string>
+    <string name="reset_sent_title">Check your email</string>
+    <string name="reset_sent_message">We sent a password reset link to %1$s. Open it, choose a new password, then come back and log in. If you do not see it, check your spam folder.</string>
+    <string name="back_to_login">Back to login</string>
+
+    <!-- Errors -->
+    <string name="error_email_required">Enter your email</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_email_taken">An account with this email already exists</string>
+    <string name="error_password_required">Enter your password</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_wrong_password">Incorrect password. Try again or reset it.</string>
+    <string name="error_no_account">No account found with this email</string>
+    <string name="error_name_required">Enter your name</string>
+    <string name="error_phone_invalid">Enter a valid phone number</string>
+    <string name="error_network">No internet connection. Please try again.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_profile_save">Your account was created, but some profile details could not be saved. You can add them later from Edit profile.</string>
+    <string name="error_load_posts">Could not load posts</string>
+    <string name="error_empty_post">Write something or attach a photo or PDF</string>
+    <string name="error_post_too_long">Posts can be up to %1$d characters</string>
+    <string name="error_upload">Upload failed. Check your connection and try again.</string>
+    <string name="error_message_not_sent">Message not sent. Please try again.</string>
+    <string name="error_no_app_for_link">No app found to open this file</string>
+
+    <!-- Feed and posts -->
+    <string name="composer_prompt">What would you like to share?</string>
+    <string name="composer_prompt_named">What would you like to share, %1$s?</string>
+    <string name="feed_empty_title">No posts yet</string>
+    <string name="feed_empty_body">Be the first to share a question, a resource or your notes.</string>
+    <string name="create_post_title">Create post</string>
+    <string name="publish">Post</string>
+    <string name="photo">Photo</string>
+    <string name="pdf">PDF</string>
+    <string name="remove">Remove</string>
+    <string name="post_image">Post photo</string>
+    <string name="attached_pdf">Attached PDF</string>
+    <string name="open">Open</string>
+    <string name="post_published">Your post is live</string>
+    <string name="my_posts">My posts</string>
+    <string name="my_posts_count">My posts (%1$d)</string>
+    <string name="my_posts_empty">You have not posted anything yet.</string>
+    <string name="delete">Delete</string>
+    <string name="delete_post_title">Delete post</string>
+    <string name="delete_post_message">This post, its attachments and its comments will be removed for everyone.</string>
+    <string name="post_deleted">Post deleted</string>
+    <string name="like">Like</string>
+    <string name="dislike">Dislike</string>
+    <string name="unknown_user">Mentoree user</string>
+    <string name="open_profile">Open profile</string>
+    <string name="post_has_attachment">Shared an attachment</string>
+
+    <!-- Comments -->
+    <string name="comments_title">Comments</string>
+    <string name="comments_empty">No comments yet. Start the conversation!</string>
+    <string name="write_comment">Write a comment…</string>
+    <string name="delete_comment_message">Delete this comment?</string>
+    <string name="send">Send</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="profile_photo">Profile photo</string>
+    <string name="cover_photo">Cover photo</string>
+    <string name="change_photo">Change profile photo</string>
+    <string name="change_cover">Change cover photo</string>
+    <string name="photo_updated">Profile photo updated</string>
+    <string name="cover_updated">Cover photo updated</string>
+    <string name="stat_posts">Posts</string>
+    <string name="stat_mentors">Mentors</string>
+    <string name="add_mentor">Add mentor</string>
+    <string name="remove_mentor">Your mentor</string>
+    <string name="mentor_added">%1$s is now your mentor</string>
+    <string name="mentor_removed">%1$s was removed from your mentors</string>
+    <string name="message">Message</string>
+    <string name="section_about">About</string>
+    <string name="section_skills">Skills</string>
+    <string name="section_basic">Basic info</string>
+    <string name="section_details">Details</string>
+    <string name="about_empty_own">Tell people about yourself. Tap Edit profile to add your education, workplace and skills.</string>
+    <string name="profile_no_posts">No posts yet</string>
+    <string name="field_about">About me</string>
+    <string name="field_education">Education</string>
+    <string name="field_workplace">Workplace</string>
+    <string name="field_current_city">Current city</string>
+    <string name="field_hometown">Hometown</string>
+    <string name="field_contact">Contact number</string>
+    <string name="field_social_links">Website or social link</string>
+    <string name="skills_helper">Pick the topics you can help others with. People can find you by these.</string>
+    <string name="save_changes">Save changes</string>
+    <string name="profile_saved">Profile saved</string>
+
+    <!-- Mentors -->
+    <string name="my_mentors">My mentors</string>
+    <string name="mentors_empty_title">No mentors yet</string>
+    <string name="mentors_empty_body">Search for people by name or skill and add them as your mentor.</string>
+    <string name="find_mentors">Find mentors</string>
+    <plurals name="mentor_count">
+        <item quantity="one">%d mentor</item>
+        <item quantity="other">%d mentors</item>
+    </plurals>
+
+    <!-- Search -->
+    <string name="search_title">Search</string>
+    <string name="search_hint_name">Search people by name</string>
+    <string name="search_hint_skill">Search by skill, e.g. Web Development</string>
+    <string name="search_by_name">By name</string>
+    <string name="search_by_skill">By skill</string>
+    <string name="search_empty_prompt">Start typing to find people</string>
+    <string name="search_no_results">No people match your search</string>
+
+    <!-- Chat and inbox -->
+    <string name="inbox_title">Messages</string>
+    <string name="inbox_empty_title">No conversations yet</string>
+    <string name="inbox_empty_body">Open someone\'s profile and tap Message to start chatting.</string>
+    <string name="chat_empty">Say hello 👋</string>
+    <string name="write_message">Write a message…</string>
+    <string name="view_profile">Tap to view profile</string>
+    <string name="you_prefix">You: </string>
+
+    <!-- Misc -->
+    <string name="cancel">Cancel</string>
+    <string name="exit">Exit</string>
+    <string name="exit_confirm">Exit Mentoree?</string>
 </resources>

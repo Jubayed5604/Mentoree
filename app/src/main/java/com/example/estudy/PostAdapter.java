@@ -1,234 +1,171 @@
 package com.example.estudy;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.util.Log;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
-import com.google.firebase.auth.FirebaseAuth;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.Transaction;
 import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
-import com.squareup.picasso.Picasso;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
-public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder> {
+/**
+ * The single post card used on the home feed, "My posts" and profiles. It replaces three near
+ * copies of the same adapter, and wires up the like, dislike and comment buttons that were
+ * previously drawn but did nothing.
+ */
+public class PostAdapter extends RecyclerView.Adapter<PostAdapter.Holder> {
 
-    private static List<PostModel> postList;
-    private final Context context;
-    private static OnPostDeleteListener deleteListener;
-    private DatabaseReference postsRef;
-    private String currentUserEmail, userProfileUrl;
+    private final Activity activity;
+    private final String me;
+    private final List<PostModel> posts = new ArrayList<>();
 
-
-    public interface OnPostDeleteListener {
-        void onDelete(String postId, String userEmail);
+    public PostAdapter(Activity activity, String me) {
+        this.activity = activity;
+        this.me = me;
     }
 
-    public void setOnPostDeleteListener(OnPostDeleteListener listener) {
-        this.deleteListener = listener;
-    }
-
-
-    public PostAdapter(List<PostModel> postList, Context context) {
-        this.postList = postList;
-        this.context = context;
+    public void submit(List<PostModel> newPosts) {
+        posts.clear();
+        posts.addAll(newPosts);
+        notifyDataSetChanged();
     }
 
     @NonNull
     @Override
-    public PostViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_post, parent, false);
-        return new PostViewHolder(view);
+        return new Holder(view);
     }
 
-    @SuppressLint("SetTextI18n")
     @Override
-    public void onBindViewHolder(@NonNull PostViewHolder holder, int position) {
-        PostModel post = postList.get(position);
+    public void onBindViewHolder(@NonNull Holder h, int position) {
+        PostModel post = posts.get(position);
+        String author = post.author();
 
-        // Set post text and user name
-        holder.postText.setText(post.getText() != null ? post.getText() : "No content");
-        holder.usersName.setText(post.getName() != null ? post.getName() : "Unknown User");
+        h.name.setText(Ui.isEmpty(post.getName()) ? activity.getString(R.string.unknown_user) : post.getName());
+        h.time.setText(TimeFormat.relative(post.getTimestamp()));
+        Images.avatarFor(h.avatar, author);
 
-
-        // Set timestamp
-        if (post.getTimestamp() > 0) {
-            String relativeTime = getRelativeTime(post.getTimestamp());
-            holder.timestamp.setText(relativeTime);
+        if (Ui.isEmpty(post.getText())) {
+            h.text.setVisibility(View.GONE);
         } else {
-            holder.timestamp.setText("No date available");
+            h.text.setVisibility(View.VISIBLE);
+            h.text.setText(post.getText());
         }
 
-        // Display post image
-        if (post.getImageUrl() != null) {
-            holder.postImage.setVisibility(View.VISIBLE);
-            Glide.with(context).load(post.getImageUrl()).into(holder.postImage);
+        if (Images.cleanUrl(post.getImageUrl()) != null) {
+            h.image.setVisibility(View.VISIBLE);
+            Images.photo(h.image, post.getImageUrl());
+            h.image.setOnClickListener(v -> PostActions.openLink(activity, post.getImageUrl()));
         } else {
-            holder.postImage.setVisibility(View.GONE);
+            h.image.setVisibility(View.GONE);
         }
 
-        // Handle PDF link if exists
-        if (post.getPdfUrl() != null) {
-            holder.pdfLinkTextView.setVisibility(View.VISIBLE);
-            holder.pdfLinkTextView.setOnClickListener(v -> {
-                Intent intent = new Intent(Intent.ACTION_VIEW);
-                intent.setData(Uri.parse(post.getPdfUrl()));
-                context.startActivity(intent);
-            });
+        if (Images.cleanUrl(post.getPdfUrl()) != null) {
+            h.pdf.setVisibility(View.VISIBLE);
+            h.pdfName.setText(Ui.isEmpty(post.getPdfName()) ? activity.getString(R.string.attached_pdf) : post.getPdfName());
+            h.pdf.setOnClickListener(v -> PostActions.openLink(activity, post.getPdfUrl()));
         } else {
-            holder.pdfLinkTextView.setVisibility(View.GONE);
+            h.pdf.setVisibility(View.GONE);
         }
 
+        View.OnClickListener openAuthor = v -> {
+            if (author != null) activity.startActivity(ProfileActivity.intent(activity, author));
+        };
+        h.avatar.setOnClickListener(openAuthor);
+        h.name.setOnClickListener(openAuthor);
 
-        String postEmail = post.getUserEmail();
-        if (postEmail != null) {
-            DatabaseReference userRef = FirebaseDatabase.getInstance().getReference("Users")
-                    .child(encodeEmail(encodeEmail(postEmail)))
-                    .child("RegistrationPageInformation");
-            userRef.addListenerForSingleValueEvent(new ValueEventListener() {
+        boolean mine = author != null && Db.key(author).equals(Db.key(me));
+        h.delete.setVisibility(mine ? View.VISIBLE : View.GONE);
+        h.delete.setOnClickListener(v -> new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.delete_post_title)
+                .setMessage(R.string.delete_post_message)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (d, w) -> PostActions.delete(post)
+                        .addOnSuccessListener(x -> Ui.toast(activity, R.string.post_deleted))
+                        .addOnFailureListener(e -> Ui.toast(activity, R.string.error_generic)))
+                .show());
+
+        bindReactions(h, post);
+        h.like.setOnClickListener(v -> {
+            PostActions.toggleLike(post, me).addOnFailureListener(e -> Ui.toast(activity, R.string.error_generic));
+            bindReactions(h, post);
+        });
+        h.dislike.setOnClickListener(v -> {
+            PostActions.toggleDislike(post, me).addOnFailureListener(e -> Ui.toast(activity, R.string.error_generic));
+            bindReactions(h, post);
+        });
+
+        h.comment.setText("0");
+        h.comment.setTag(R.id.tag_post_id, post.getPostId());
+        if (post.getPostId() != null) {
+            Db.comments(post.getPostId()).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
-                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                    if (dataSnapshot.exists()) {
-                        userProfileUrl = dataSnapshot.child("profilePictureUrl").getValue(String.class);
-                        loadUserProfileImage(holder,userProfileUrl, post.getUserEmail());
+                public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    if (post.getPostId().equals(h.comment.getTag(R.id.tag_post_id))) {
+                        h.comment.setText(String.valueOf(snapshot.getChildrenCount()));
                     }
                 }
 
                 @Override
-                public void onCancelled(@NonNull DatabaseError databaseError) {
-
+                public void onCancelled(@NonNull DatabaseError error) {
                 }
             });
         }
+        h.comment.setOnClickListener(v -> activity.startActivity(CommentsActivity.intent(activity, post)));
     }
 
-    private void loadUserProfileImage(PostViewHolder holder, String profileUrl, String userEmail) {
-        if (profileUrl != null && !profileUrl.isEmpty()) {
-            Picasso.get().load(profileUrl)
-                    .placeholder(R.drawable.defaultpic)
-                    .error(R.drawable.defaultpic)
-                    .resize(100, 120)
-                    .into(holder.usersProfileImage);
-        } else if (userEmail != null && !userEmail.isEmpty()) {
-            DatabaseReference databaseReference = FirebaseDatabase.getInstance()
-                    .getReference("Users")
-                    .child(encodeEmail(userEmail))
-                    .child("RegistrationPageInformation");
-
-            databaseReference.addListenerForSingleValueEvent(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                    String fetchedProfileUrl = dataSnapshot.child("profilePictureUrl").getValue(String.class);
-                    if (fetchedProfileUrl != null && !fetchedProfileUrl.isEmpty()) {
-                        Picasso.get().load(fetchedProfileUrl)
-                                .placeholder(R.drawable.defaultpic)
-                                .error(R.drawable.defaultpic)
-                                .resize(100, 120)
-                                .into(holder.usersProfileImage);
-                    } else {
-                        holder.usersProfileImage.setImageResource(R.drawable.defaultpic);
-                    }
-                }
-
-                @Override
-                public void onCancelled(@NonNull DatabaseError databaseError) {
-                    Log.e("FirebaseError", "Error retrieving image URL", databaseError.toException());
-                    holder.usersProfileImage.setImageResource(R.drawable.defaultpic);
-                }
-            });
-        } else {
-            holder.usersProfileImage.setImageResource(R.drawable.defaultpic);
-        }
+    private void bindReactions(Holder h, PostModel post) {
+        boolean liked = post.likedBy(me);
+        boolean disliked = post.dislikedBy(me);
+        int neutral = ContextCompat.getColor(activity, R.color.text_secondary);
+        int likeColor = liked ? ContextCompat.getColor(activity, R.color.like_active) : neutral;
+        int dislikeColor = disliked ? ContextCompat.getColor(activity, R.color.dislike_active) : neutral;
+        h.like.setText(String.valueOf(post.likeCount()));
+        h.like.setIconTint(ColorStateList.valueOf(likeColor));
+        h.like.setTextColor(likeColor);
+        h.dislike.setText(String.valueOf(post.dislikeCount()));
+        h.dislike.setIconTint(ColorStateList.valueOf(dislikeColor));
+        h.dislike.setTextColor(dislikeColor);
     }
 
     @Override
     public int getItemCount() {
-        return postList.size();
+        return posts.size();
     }
 
-    @SuppressLint("NotifyDataSetChanged")
-    public void updatePostList(List<PostModel> newPostList) {
-        this.postList = newPostList;
-        notifyDataSetChanged();
-    }
+    static class Holder extends RecyclerView.ViewHolder {
+        final ImageView avatar, image, delete;
+        final TextView name, time, text, pdfName;
+        final View pdf;
+        final MaterialButton like, dislike, comment;
 
-    public static class PostViewHolder extends RecyclerView.ViewHolder {
-        TextView postText, timestamp, usersName, pdfLinkTextView,like_count,dislike_count,comment_count;
-        ImageView postImage, usersProfileImage, delete_post_button,like_button,dislike_button,comment_button;
-
-        public PostViewHolder(@NonNull View itemView) {
-            super(itemView);
-            usersName = itemView.findViewById(R.id.usersName);
-            usersProfileImage = itemView.findViewById(R.id.usersProfileImage);
-            postText = itemView.findViewById(R.id.PostText);
-            timestamp = itemView.findViewById(R.id.textViewTime);
-            postImage = itemView.findViewById(R.id.PostImage);
-            pdfLinkTextView = itemView.findViewById(R.id.pdfLinkTextView);
-            delete_post_button = itemView.findViewById(R.id.delete_post_button);
-            like_button=itemView.findViewById(R.id.like_button);
-            like_count=itemView.findViewById(R.id.like_count);
-            dislike_button=itemView.findViewById(R.id.dislike_button);
-            dislike_count=itemView.findViewById(R.id.dislike_count);
-            comment_button=itemView.findViewById(R.id.comment_button);
-            comment_count=itemView.findViewById(R.id.comment_count);
-
-
-            delete_post_button.setOnClickListener(v -> {
-                if (deleteListener != null) {
-                    PostModel post = postList.get(getAdapterPosition());
-                    deleteListener.onDelete(post.getPostId(), post.getUserEmail());
-                }
-            });
+        Holder(@NonNull View v) {
+            super(v);
+            avatar = v.findViewById(R.id.postAvatar);
+            name = v.findViewById(R.id.postAuthor);
+            time = v.findViewById(R.id.postTime);
+            text = v.findViewById(R.id.postText);
+            image = v.findViewById(R.id.postImage);
+            pdf = v.findViewById(R.id.postPdf);
+            pdfName = v.findViewById(R.id.postPdfName);
+            delete = v.findViewById(R.id.postDelete);
+            like = v.findViewById(R.id.likeButton);
+            dislike = v.findViewById(R.id.dislikeButton);
+            comment = v.findViewById(R.id.commentButton);
         }
-    }
-
-    private String getRelativeTime(long timestamp) {
-        long now = System.currentTimeMillis();
-        long difference = now - timestamp;
-
-        long seconds = difference / 1000;
-        long minutes = seconds / 60;
-        long hours = minutes / 60;
-        long days = hours / 24;
-        long months = days / 30;
-        long years = days / 365;
-
-        if (seconds < 60) {
-            return "just now";
-        } else if (minutes < 60) {
-            return minutes + " minutes ago";
-        } else if (hours < 24) {
-            return hours + " hours ago";
-        } else if (days < 30) {
-            return days + " days ago";
-        } else if (months < 12) {
-            return months + " months ago";
-        } else {
-            return years + " years ago";
-        }
-    }
-
-    private String encodeEmail(String email) {
-        return email.replace(".", ",");
     }
 }
